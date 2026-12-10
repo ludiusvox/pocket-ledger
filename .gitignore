@@ -6,3 +6,20 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# IDE
+.idea/
+
+# Android / Capacitor (machine-specific, never commit)
+*.jks
+*.keystore
+android/keystore.properties
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/
+
+# Release artifacts (attached to GitHub releases, not committed)
+*.apk
+*.aab

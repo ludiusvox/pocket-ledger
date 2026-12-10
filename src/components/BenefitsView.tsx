@@ -28,7 +28,7 @@ export function BenefitsView({
     benefits.cashAssistEnabled,
   );
   const [cashAssistAmount, setCashAssistAmount] = useState(
-    (benefits.cashAssistAmount || 215).toFixed(2),
+    benefits.cashAssistAmount.toFixed(2),
   );
   const [savedVisible, setSavedVisible] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -37,7 +37,7 @@ export function BenefitsView({
     setDisability(benefits.disability.toFixed(2));
     setEbt(benefits.ebt.toFixed(2));
     setCashAssistEnabled(benefits.cashAssistEnabled);
-    setCashAssistAmount((benefits.cashAssistAmount || 215).toFixed(2));
+    setCashAssistAmount(benefits.cashAssistAmount.toFixed(2));
   }, [benefits]);
 
   const parsedDisability = Math.max(0, parseFloat(disability) || 0);

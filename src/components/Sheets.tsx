@@ -184,14 +184,14 @@ export function BenefitsQuickSheet({
   const [disability, setDisability] = useState('0.00');
   const [ebt, setEbt] = useState('0.00');
   const [cashAssistEnabled, setCashAssistEnabled] = useState(false);
-  const [cashAssistAmount, setCashAssistAmount] = useState('215.00');
+  const [cashAssistAmount, setCashAssistAmount] = useState('0.00');
 
   useEffect(() => {
     if (open) {
       setDisability(benefits.disability.toFixed(2));
       setEbt(benefits.ebt.toFixed(2));
       setCashAssistEnabled(benefits.cashAssistEnabled);
-      setCashAssistAmount((benefits.cashAssistAmount || 215).toFixed(2));
+      setCashAssistAmount(benefits.cashAssistAmount.toFixed(2));
     }
   }, [open, benefits]);
 

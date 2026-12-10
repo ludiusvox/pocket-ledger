@@ -9,32 +9,15 @@ import type {
 
 export const DEFAULT_BENEFITS: BenefitsState = {
   id: 1,
-  disability: 943.0,
-  ebt: 291.0,
+  disability: 0,
+  ebt: 0,
   cashAssistEnabled: false,
-  cashAssistAmount: 215.0,
+  cashAssistAmount: 0,
 };
 
-export const DEFAULT_CATEGORIES: SpendingCategory[] = [
-  { id: 1, name: 'Groceries & Pantry', bucket: 'ebt', recommendedPct: 100 },
-  { id: 2, name: 'Housing & Utilities', bucket: 'cash', recommendedPct: 45 },
-  { id: 3, name: 'Health & Pharmacy', bucket: 'cash', recommendedPct: 15 },
-  { id: 4, name: 'Transit & Errands', bucket: 'cash', recommendedPct: 12 },
-  { id: 5, name: 'Household & Personal Care', bucket: 'cash', recommendedPct: 10 },
-];
+export const DEFAULT_CATEGORIES: SpendingCategory[] = [];
 
-export const DEFAULT_LINE_ITEMS: LineItem[] = [
-  { id: 1, categoryId: 1, name: 'Weekly produce & staples', amount: 180.0 },
-  { id: 2, categoryId: 1, name: 'Bulk rice, beans & frozen', amount: 70.0 },
-  { id: 3, categoryId: 2, name: 'Subsidized rent share', amount: 320.0 },
-  { id: 4, categoryId: 2, name: 'Electric & gas', amount: 78.0 },
-  { id: 5, categoryId: 2, name: 'Prepaid phone plan', amount: 35.0 },
-  { id: 6, categoryId: 3, name: 'Rx copays', amount: 24.0 },
-  { id: 7, categoryId: 3, name: 'Over-the-counter supplies', amount: 32.0 },
-  { id: 8, categoryId: 4, name: 'Reduced-fare bus pass', amount: 28.0 },
-  { id: 9, categoryId: 5, name: 'Laundry & detergent', amount: 22.0 },
-  { id: 10, categoryId: 5, name: 'Toiletries', amount: 26.0 },
-];
+export const DEFAULT_LINE_ITEMS: LineItem[] = [];
 
 const FALLBACK_STORAGE_KEY = 'pocketledger_state_v1';
 
