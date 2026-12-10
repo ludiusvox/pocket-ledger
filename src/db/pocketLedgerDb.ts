@@ -129,12 +129,13 @@ export async function persistCategory(
   category: Omit<SpendingCategory, 'id'> & { id?: number },
   snapshot: Omit<PersistedBudgetState, 'storageStatus'>,
 ): Promise<number> {
+  const isUpdate = category.id !== undefined;
   let id = category.id ?? Date.now();
   if (dbInstance) {
     try {
-      if (category.id !== undefined) {
+      if (isUpdate) {
         await dbInstance.categories.put(category as SpendingCategory);
-        id = category.id;
+        id = category.id as number;
       } else {
         id = await dbInstance.categories.add(category as SpendingCategory);
       }
@@ -143,7 +144,7 @@ export async function persistCategory(
     }
   }
   const updatedCats =
-    category.id !== undefined
+    isUpdate
       ? snapshot.categories.map((c) => (c.id === id ? { ...category, id } : c))
       : [...snapshot.categories, { ...category, id }];
   writeLocalFallback({ ...snapshot, categories: updatedCats });
@@ -172,12 +173,13 @@ export async function persistLineItem(
   item: Omit<LineItem, 'id'> & { id?: number },
   snapshot: Omit<PersistedBudgetState, 'storageStatus'>,
 ): Promise<number> {
+  const isUpdate = item.id !== undefined;
   let id = item.id ?? Date.now();
   if (dbInstance) {
     try {
-      if (item.id !== undefined) {
+      if (isUpdate) {
         await dbInstance.lineItems.put(item as LineItem);
-        id = item.id;
+        id = item.id as number;
       } else {
         id = await dbInstance.lineItems.add(item as LineItem);
       }
@@ -186,7 +188,7 @@ export async function persistLineItem(
     }
   }
   const updatedItems =
-    item.id !== undefined
+    isUpdate
       ? snapshot.lineItems.map((l) => (l.id === id ? { ...item, id } : l))
       : [...snapshot.lineItems, { ...item, id }];
   writeLocalFallback({ ...snapshot, lineItems: updatedItems });

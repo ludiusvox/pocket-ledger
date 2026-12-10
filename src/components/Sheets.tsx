@@ -96,15 +96,18 @@ export function LineItemSheet({
     e.preventDefault();
     if (!category) return;
     const trimmed = name.trim();
-    const parsedAmount = parseFloat(amount);
+    const parsedAmount = parseFloat(amount.replace(',', '.'));
     if (!trimmed || Number.isNaN(parsedAmount) || parsedAmount <= 0) return;
 
-    await onSave({
-      id: itemToEdit?.id,
+    const payload: any = {
       categoryId: category.id,
       name: trimmed,
       amount: parsedAmount,
-    });
+    };
+    if (itemToEdit?.id !== undefined) {
+      payload.id = itemToEdit.id;
+    }
+    await onSave(payload);
     onClose();
   }
 
@@ -144,14 +147,12 @@ export function LineItemSheet({
               aria-hidden="true"
             />
             <input
-              type="number"
-              step="0.01"
-              min="0.01"
+              type="text"
               required
               inputMode="decimal"
               placeholder="0.00"
               value={amount}
-              onChange={(e) => setAmount(e.target.value)}
+              onChange={(e) => setAmount(e.target.value.replace(/[^0-9.,]/g, ''))}
               className="w-full rounded-[12px] bg-[#ECEEF4] border-0 pl-9 pr-4 py-3 font-[Source_Code_Pro] text-sm font-semibold tabular-nums text-[#181C21] placeholder:text-[#404751] focus:outline-none focus:ring-2 focus:ring-[#005590] focus:bg-white"
             />
           </div>
@@ -199,10 +200,10 @@ export function BenefitsQuickSheet({
     e.preventDefault();
     await onSave({
       id: 1,
-      disability: Math.max(0, parseFloat(disability) || 0),
-      ebt: Math.max(0, parseFloat(ebt) || 0),
+      disability: Math.max(0, parseFloat(disability.replace(',', '.')) || 0),
+      ebt: Math.max(0, parseFloat(ebt.replace(',', '.')) || 0),
       cashAssistEnabled,
-      cashAssistAmount: Math.max(0, parseFloat(cashAssistAmount) || 0),
+      cashAssistAmount: Math.max(0, parseFloat(cashAssistAmount.replace(',', '.')) || 0),
     });
     onClose();
   }
@@ -220,13 +221,11 @@ export function BenefitsQuickSheet({
               aria-hidden="true"
             />
             <input
-              type="number"
-              step="0.01"
-              min="0"
+              type="text"
               required
               inputMode="decimal"
               value={disability}
-              onChange={(e) => setDisability(e.target.value)}
+              onChange={(e) => setDisability(e.target.value.replace(/[^0-9.,]/g, ''))}
               className="w-full rounded-[12px] bg-[#ECEEF4] border-0 pl-9 pr-4 py-3 font-[Source_Code_Pro] text-sm font-semibold tabular-nums text-[#181C21] focus:outline-none focus:ring-2 focus:ring-[#005590] focus:bg-white"
             />
           </div>
@@ -242,13 +241,11 @@ export function BenefitsQuickSheet({
               aria-hidden="true"
             />
             <input
-              type="number"
-              step="0.01"
-              min="0"
+              type="text"
               required
               inputMode="decimal"
               value={ebt}
-              onChange={(e) => setEbt(e.target.value)}
+              onChange={(e) => setEbt(e.target.value.replace(/[^0-9.,]/g, ''))}
               className="w-full rounded-[12px] bg-[#ECEEF4] border-0 pl-9 pr-4 py-3 font-[Source_Code_Pro] text-sm font-semibold tabular-nums text-[#181C21] focus:outline-none focus:ring-2 focus:ring-[#005590] focus:bg-white"
             />
           </div>
@@ -282,12 +279,10 @@ export function BenefitsQuickSheet({
                   aria-hidden="true"
                 />
                 <input
-                  type="number"
-                  step="0.01"
-                  min="0"
+                  type="text"
                   inputMode="decimal"
                   value={cashAssistAmount}
-                  onChange={(e) => setCashAssistAmount(e.target.value)}
+                  onChange={(e) => setCashAssistAmount(e.target.value.replace(/[^0-9.,]/g, ''))}
                   className="w-full rounded-[12px] bg-white border-0 pl-9 pr-4 py-2.5 font-[Source_Code_Pro] text-sm font-semibold tabular-nums text-[#181C21] focus:outline-none focus:ring-2 focus:ring-[#005590]"
                 />
               </div>
@@ -378,12 +373,11 @@ export function NewCategorySheet({
               Target %
             </span>
             <input
-              type="number"
-              min="1"
-              max="100"
+              type="text"
               required
+              inputMode="numeric"
               value={recommendedPct}
-              onChange={(e) => setRecommendedPct(e.target.value)}
+              onChange={(e) => setRecommendedPct(e.target.value.replace(/[^0-9]/g, ''))}
               className="w-full rounded-[12px] bg-[#ECEEF4] border-0 px-4 py-3 font-[Source_Code_Pro] text-sm font-semibold tabular-nums text-[#181C21] focus:outline-none focus:ring-2 focus:ring-[#005590] focus:bg-white"
             />
           </label>

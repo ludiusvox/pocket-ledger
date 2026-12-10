@@ -90,12 +90,13 @@ export default function App() {
     name: string;
     amount: number;
   }) {
+    const isUpdate = payload.id !== undefined;
     const newId = await persistLineItem(payload, {
       benefits,
       categories,
       lineItems,
     });
-    if (payload.id !== undefined) {
+    if (isUpdate) {
       setLineItems((prev) =>
         prev.map((item) =>
           item.id === payload.id
