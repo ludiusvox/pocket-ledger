@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-success: #1F6F50;
+  --color-on-success: #FFFFFF;
+  --color-warning: #954A00;
+  --color-on-warning: #FFFFFF;
+
+  --color-light-primary: #005590;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #006EB8;
+  --color-light-on-primary-container: #E2EDFF;
+
+  --color-light-secondary: #765846;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FED5BE;
+  --color-light-on-secondary-container: #795A48;
+
+  --color-light-tertiary: #834000;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #A75401;
+  --color-light-on-tertiary-container: #FFE8DA;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #F8F9FF;
+  --color-light-on-background: #181C21;
+  --color-light-surface: #F8F9FF;
+  --color-light-surface-dim: #D8DAE0;
+  --color-light-surface-bright: #F8F9FF;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F3FA;
+  --color-light-surface-container: #ECEEF4;
+  --color-light-surface-container-high: #E6E8EF;
+  --color-light-surface-container-highest: #E0E2E9;
+  --color-light-on-surface: #181C21;
+  --color-light-surface-variant: #DCE3EF;
+  --color-light-on-surface-variant: #404751;
+  --color-light-outline: #717782;
+  --color-light-outline-variant: #C0C7D3;
+
+  --font-display: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Recursive", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Recursive", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Recursive", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "PocketLedger",
+  "description": "Monthly benefits and spending budget planner separating Cash & Disability from EBT / SNAP resources.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

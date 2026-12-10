@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Overview — PocketLedger</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ce9a697ecfe40dd1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F6F50',
+        'on-success': '#FFFFFF',
+        'warning': '#954A00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#005590',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#006EB8',
+        'light-on-primary-container': '#E2EDFF',
+        'light-secondary': '#765846',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FED5BE',
+        'light-on-secondary-container': '#795A48',
+        'light-tertiary': '#834000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A75401',
+        'light-on-tertiary-container': '#FFE8DA',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#181C21',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D8DAE0',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FA',
+        'light-surface-container': '#ECEEF4',
+        'light-surface-container-high': '#E6E8EF',
+        'light-surface-container-highest': '#E0E2E9',
+        'light-on-surface': '#181C21',
+        'light-surface-variant': '#DCE3EF',
+        'light-on-surface-variant': '#404751',
+        'light-outline': '#717782',
+        'light-outline-variant': '#C0C7D3',
+        'light-inverse-surface': '#2D3136',
+        'light-inverse-on-surface': '#EFF0F7',
+        'light-inverse-primary': '#9ECAFF',
+        'dark-primary': '#9ECAFF',
+        'dark-on-primary': '#003258',
+        'dark-primary-container': '#006EB8',
+        'dark-on-primary-container': '#E2EDFF',
+        'dark-secondary': '#E6BEA8',
+        'dark-on-secondary': '#432B1B',
+        'dark-secondary-container': '#5F4332',
+        'dark-on-secondary-container': '#D7B19B',
+        'dark-tertiary': '#FFB785',
+        'dark-on-tertiary': '#502500',
+        'dark-tertiary-container': '#A75401',
+        'dark-on-tertiary-container': '#FFE8DA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101418',
+        'dark-on-background': '#E0E2E9',
+        'dark-surface': '#101418',
+        'dark-surface-dim': '#101418',
+        'dark-surface-bright': '#36393F',
+        'dark-surface-container-lowest': '#0B0E13',
+        'dark-surface-container-low': '#181C21',
+        'dark-surface-container': '#1C2025',
+        'dark-surface-container-high': '#272A2F',
+        'dark-surface-container-highest': '#32353A',
+        'dark-on-surface': '#E0E2E9',
+        'dark-surface-variant': '#404751',
+        'dark-on-surface-variant': '#C0C7D3',
+        'dark-outline': '#8A919C',
+        'dark-outline-variant': '#404751',
+        'dark-inverse-surface': '#E0E2E9',
+        'dark-inverse-on-surface': '#2D3136',
+        'dark-inverse-primary': '#0061A4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Quicksand"', 'sans-serif'],
+        'headline': ['"Quicksand"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&amp;family=Recursive:wght@400;500;600&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://unpkg.com/dexie@3/dist/dexie.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-light-surface flex flex-col relative">
+
+    <!-- Top App Header (exact shell parity) -->
+    <header class="sticky top-0 z-20 bg-light-surface px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">PocketLedger</h1>
+          <p id="db-status-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Local Dexie.DB</p>
+        </div>
+      </div>
+
+      <a href="../benefits/BenefitsSetup.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container px-4 py-2 font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        <span data-design-text-token="label-lg">Benefits</span>
+      </a>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-page-margin pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Total Monthly Resources Hero -->
+      <section aria-label="Monthly budget summary" class="rounded-xl bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Total monthly resources</span>
+          <span id="overview-month-badge" data-design-text-token="label-sm" class="rounded-full bg-light-surface-container text-light-on-surface-variant px-3 py-1 font-label text-label-sm">This month</span>
+        </div>
+        <p id="overview-total-resources" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums">$1,234.00</p>
+
+        <!-- Dual Bucket Progress -->
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-xs">
+          <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">Cash &amp; Disability</span>
+            <p id="overview-cash-left" data-design-text-token="headline-sm" class="font-headline text-headline-sm tabular-nums">$378.00</p>
+            <span id="overview-cash-of" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary-container">left of $943.00</span>
+          </div>
+          <div class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">EBT / SNAP</span>
+            <p id="overview-ebt-left" data-design-text-token="headline-sm" class="font-headline text-headline-sm tabular-nums">$41.00</p>
+            <span id="overview-ebt-of" data-design-text-token="label-sm" class="font-label text-label-sm">left of $291.00</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Budget Allocation Breakdown -->
+      <section aria-label="Budget allocation by category" class="rounded-xl bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Allocation breakdown</h2>
+          <a href="../spending-categories/SpendingCategories.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary hover:underline">Edit categories</a>
+        </header>
+
+        <div id="overview-allocations" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Groceries &amp; Pantry (EBT)</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface">$250.00 · 86%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-light-secondary" style="width: 86%"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Housing &amp; Utilities (Cash)</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface">$433.00 · 46%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full rounded-full bg-light-primary" style="width: 46%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Planned Line Items Snapshot -->
+      <section aria-label="Top planned line items" class="rounded-xl bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Largest planned items</h2>
+          <span id="overview-items-total" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">10 items</span>
+        </header>
+
+        <div id="overview-top-items" class="flex flex-col gap-gutter-sm">
+          <div class="rounded bg-light-surface-container-low px-3 py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Subsidized rent share</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Housing &amp; Utilities · Cash</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface">$320.00</span>
+          </div>
+          <div class="rounded bg-light-surface-container-low px-3 py-2.5 flex items-center justify-between gap-2">
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Weekly produce &amp; staples</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Groceries &amp; Pantry · EBT</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface">$180.00</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation (Overview active) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-20 bg-light-surface-container-lowest border-t border-light-surface-container-high px-gutter-lg py-gutter-sm grid grid-cols-3 gap-gutter-sm">
+      <a href="MonthlyOverview.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded-full bg-light-surface-variant text-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Overview</span>
+      </a>
+      <a href="../spending-categories/SpendingCategories.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">pie_chart</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Categories</span>
+      </a>
+      <a href="../benefits/BenefitsSetup.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Benefits</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const DEFAULT_BENEFITS = { id: 1, disability: 943.00, ebt: 291.00, cashAssistEnabled: false, cashAssistAmount: 215.00 };
+      const DEFAULT_CATEGORIES = [
+        { id: 1, name: 'Groceries & Pantry', bucket: 'ebt', recommendedPct: 100 },
+        { id: 2, name: 'Housing & Utilities', bucket: 'cash', recommendedPct: 45 },
+        { id: 3, name: 'Health & Pharmacy', bucket: 'cash', recommendedPct: 15 },
+        { id: 4, name: 'Transit & Errands', bucket: 'cash', recommendedPct: 12 },
+        { id: 5, name: 'Household & Personal Care', bucket: 'cash', recommendedPct: 10 }
+      ];
+      const DEFAULT_LINE_ITEMS = [
+        { id: 1, categoryId: 1, name: 'Weekly produce & staples', amount: 180.00 },
+        { id: 2, categoryId: 1, name: 'Bulk rice, beans & frozen', amount: 70.00 },
+        { id: 3, categoryId: 2, name: 'Subsidized rent share', amount: 320.00 },
+        { id: 4, categoryId: 2, name: 'Electric & gas', amount: 78.00 },
+        { id: 5, categoryId: 2, name: 'Prepaid phone plan', amount: 35.00 },
+        { id: 6, categoryId: 3, name: 'Rx copays', amount: 24.00 },
+        { id: 7, categoryId: 3, name: 'Over-the-counter supplies', amount: 32.00 },
+        { id: 8, categoryId: 4, name: 'Reduced-fare bus pass', amount: 28.00 },
+        { id: 9, categoryId: 5, name: 'Laundry & detergent', amount: 22.00 },
+        { id: 10, categoryId: 5, name: 'Toiletries', amount: 26.00 }
+      ];
+
+      let state = {
+        benefits: { ...DEFAULT_BENEFITS },
+        categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+        lineItems: DEFAULT_LINE_ITEMS.map(l => ({ ...l }))
+      };
+
+      function fmtMoney(n) { return '$' + Number(n || 0).toFixed(2); }
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+      }
+
+      async function loadFromDexie() {
+        const statusEl = document.getElementById('db-status-label');
+        if (typeof window.Dexie === 'undefined') return;
+        try {
+          const db = new window.Dexie('PocketLedgerDB');
+          db.version(1).stores({ benefits: 'id', categories: '++id, bucket', lineItems: '++id, categoryId' });
+          await db.open();
+          const b = await db.benefits.get(1);
+          if (b) state.benefits = b;
+          const cats = await db.categories.toArray();
+          if (cats.length > 0) state.categories = cats;
+          const items = await db.lineItems.toArray();
+          if (items.length > 0) state.lineItems = items;
+          if (statusEl) statusEl.textContent = 'Saved in Dexie.DB';
+        } catch (e) {
+          if (statusEl) statusEl.textContent = 'Local session store';
+        }
+      }
+
+      function render() {
+        const cashTotal = Number(state.benefits.disability || 0) + (state.benefits.cashAssistEnabled ? Number(state.benefits.cashAssistAmount || 0) : 0);
+        const ebtTotal = Number(state.benefits.ebt || 0);
+
+        const cashPlanned = state.categories
+          .filter(c => c.bucket === 'cash')
+          .reduce((s, c) => s + state.lineItems.filter(l => l.categoryId === c.id).reduce((a, l) => a + Number(l.amount), 0), 0);
+        const ebtPlanned = state.categories
+          .filter(c => c.bucket === 'ebt')
+          .reduce((s, c) => s + state.lineItems.filter(l => l.categoryId === c.id).reduce((a, l) => a + Number(l.amount), 0), 0);
+
+        document.getElementById('overview-total-resources').textContent = fmtMoney(cashTotal + ebtTotal);
+        document.getElementById('overview-cash-left').textContent = fmtMoney(cashTotal - cashPlanned);
+        document.getElementById('overview-cash-of').textContent = 'left of ' + fmtMoney(cashTotal);
+        document.getElementById('overview-ebt-left').textContent = fmtMoney(ebtTotal - ebtPlanned);
+        document.getElementById('overview-ebt-of').textContent = 'left of ' + fmtMoney(ebtTotal);
+
+        const allocEl = document.getElementById('overview-allocations');
+        allocEl.innerHTML = '';
+        state.categories.forEach(cat => {
+          const planned = state.lineItems.filter(l => l.categoryId === cat.id).reduce((a, l) => a + Number(l.amount), 0);
+          const base = cat.bucket === 'ebt' ? ebtTotal : cashTotal;
+          const pct = base > 0 ? Math.min(100, Math.round((planned / base) * 100)) : 0;
+          const barColor = cat.bucket === 'ebt' ? 'bg-light-secondary' : 'bg-light-primary';
+          const bucketLabel = cat.bucket === 'ebt' ? 'EBT' : 'Cash';
+          const row = document.createElement('div');
+          row.className = 'flex flex-col gap-1';
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">${escapeHtml(cat.name)} (${bucketLabel})</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface">${fmtMoney(planned)} · ${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full rounded-full ${barColor}" style="width: ${pct}%"></div>
+            </div>
+          `;
+          allocEl.appendChild(row);
+        });
+
+        document.getElementById('overview-items-total').textContent = state.lineItems.length + ' items';
+        const topEl = document.getElementById('overview-top-items');
+        topEl.innerHTML = '';
+        const sorted = [...state.lineItems].sort((a, b) => Number(b.amount) - Number(a.amount)).slice(0, 4);
+        sorted.forEach(item => {
+          const cat = state.categories.find(c => c.id === item.categoryId);
+          const catName = cat ? cat.name : 'Budget';
+          const bucketName = cat && cat.bucket === 'ebt' ? 'EBT' : 'Cash';
+          const row = document.createElement('div');
+          row.className = 'rounded bg-light-surface-container-low px-3 py-2.5 flex items-center justify-between gap-2';
+          row.innerHTML = `
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">${escapeHtml(item.name)}</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">${escapeHtml(catName)} · ${bucketName}</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums text-light-on-surface">${fmtMoney(item.amount)}</span>
+          `;
+          topEl.appendChild(row);
+        });
+      }
+
+      loadFromDexie().then(render);
+    })();
+  </script>
+
+
+</body></html>
